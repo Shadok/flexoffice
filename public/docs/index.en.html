@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flex Office — User guide</title>
+  <style>
+    :root{--ink:#252535;--muted:#626273;--bg:#f4f5f7;--card:#fff;--accent:#6b1f7b;--accent2:#d7195b;--line:#dddde5;--ok:#16835b;--warn:#a45d00}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+    header{padding:44px max(6vw,24px);color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2))}header h1{margin:0 0 8px;font-size:2.4rem}header p{max-width:780px;margin:0;opacity:.92}
+    .layout{display:grid;grid-template-columns:260px minmax(0,900px);gap:32px;max-width:1240px;margin:0 auto;padding:32px 24px}
+    nav{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}nav strong{display:block;margin-bottom:8px}nav a{display:block;padding:5px 0;color:var(--accent);text-decoration:none}nav a:hover{text-decoration:underline}
+    main{min-width:0}section{margin:0 0 28px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:12px}h2{margin-top:0;border-bottom:1px solid var(--line);padding-bottom:10px}h3{margin-top:28px;color:var(--accent)}code{background:#f0edf2;padding:2px 5px;border-radius:4px}.note,.warning{padding:12px 14px;border-left:4px solid var(--ok);background:#edf8f3}.warning{border-color:var(--warn);background:#fff7e8}
+    .shot{margin:18px 0;padding:32px 16px;border:2px dashed #aaaabd;border-radius:10px;text-align:center;color:var(--muted);background:#fafafa}.shot code{display:block;margin-top:7px}.steps li{margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:1px solid var(--line);text-align:left}th{background:#f1eef3}
+    footer{padding:24px;text-align:center;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static}header h1{font-size:2rem}}
+    @media print{nav{display:none}.layout{display:block;padding:0}section{break-inside:avoid;border:0}.shot{min-height:150px}header{background:none;color:#000;padding:20px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Flex Office</h1>
+  <p>User guide to browse floor plans, book spaces and make the most of Flex Office.</p>
+</header>
+<div class="layout">
+<nav aria-label="Contents">
+  <strong>Contents</strong>
+  <a href="#demarrage">Getting started</a>
+  <a href="#profil">Managing your profile</a>
+  <a href="#plans">Browsing floor plans</a>
+  <a href="#bureaux">Booking a desk</a>
+  <a href="#salles">Booking a meeting room</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#recherche">Search</a>
+</nav>
+<main>
+<section id="demarrage">
+  <h2>1. Getting started</h2>
+  <h3>Signing in</h3>
+  <ol class="steps">
+    <li>Open the URL of your Flex Office instance.</li>
+    <li>Enter your Active Directory username and password.</li>
+    <li>Once validated, the dashboard is displayed.</li>
+  </ol>
+  <p class="note">Access may be restricted to specific AD groups.</p>
+  <figure class="shot"><img src="images/connexion.png" alt="Sign-in screen"></figure>
+  <h3>Understanding time slots</h3>
+  <table><thead><tr><th>Slot</th><th>Usage</th></tr></thead><tbody>
+    <tr><td>Full day</td><td>The desk is occupied for the whole day.</td></tr>
+    <tr><td>Morning</td><td>The desk is occupied in the morning only.</td></tr>
+    <tr><td>Afternoon</td><td>The desk is occupied in the afternoon only.</td></tr>
+  </tbody></table>
+</section>
+<section id="profil">
+  <h2>2. Managing your profile</h2>
+  <p>The <b>Language</b> card lets you choose the language of the interface and of the e-mails you receive.</p>
+  <p><b>The rest of the profile is only available if you have been assigned a fixed desk.</b> It then allows you to:</p>
+  <ul>
+    <li>Set your regular remote-working days, so that your desk becomes available as a flex desk on those days.</li>
+    <li>Set a period of leave, so that your desk becomes available while you are away.</li>
+  </ul>
+</section>
+<section id="plans">
+  <h2>3. Browsing floor plans</h2>
+  <ol class="steps">
+    <li>Pick a floor from the home page or the navigation bar.</li>
+    <li>Select the sector matching the area you are looking for.</li>
+    <li>Choose a date and a time slot.</li>
+    <li>Check the status of desks and rooms on the plan.</li>
+  </ol>
+  <p>A desk can be free, booked as flex, permanently assigned or closed. In the “full day” view, a hatched pattern means that the desk is only occupied or booked for part of the day.</p>
+  <p>Hovering over or selecting a desk displays its number, its occupant if any, and the team restrictions when they apply.</p>
+  <figure class="shot"><img src="images/plan-secteur.png" alt="Example of a sector plan"></figure>
+</section>
+<section id="bureaux">
+  <h2>4. Booking a desk</h2>
+  <ol class="steps">
+    <li>Open the plan of the sector you want.</li>
+    <li>Select the date and the time slot.</li>
+    <li>Click an available desk.</li>
+    <li>Check the details and confirm.</li>
+  </ol>
+  <p>Some desks are available as flex desks all week long. Others are only available on certain days or half-days. A desk can also be restricted to the members of one or more AD teams.</p>
+  <p class="warning">A team restriction prevents anyone who does not meet the configured conditions from booking the desk.</p>
+  <h3>Booking on behalf of someone else</h3>
+  <p>If this feature is enabled, fill in the person concerned. The daily number of bookings made on behalf of others is limited by the configuration; administrators can be exempted.</p>
+  <figure class="shot"><img src="images/reservation-bureau.png" alt="Flex desk booking screen"></figure>
+</section>
+<section id="salles">
+  <h2>5. Booking a meeting room</h2>
+  <ol class="steps">
+    <li>Click an open room on the plan.</li>
+    <li>Choose the date, the start time and the end time.</li>
+    <li>Optionally add a subject.</li>
+    <li>Confirm after checking the existing bookings.</li>
+  </ol>
+  <p>A closed room cannot be booked. Overlapping time ranges are rejected.</p>
+  <figure class="shot"><img src="images/reservation-salle.png" alt="Meeting room booking screen"></figure>
+</section>
+<section id="dashboard">
+  <h2>6. Dashboard</h2>
+  <p>The dashboard shows today's flex bookings and the upcoming ones. If two different desks are booked for the morning and the afternoon, two separate rows are displayed.</p>
+  <ul>
+    <li>The view button opens the plan matching the booking.</li>
+    <li>The cancel cross deletes the booking after confirmation.</li>
+  </ul>
+  <figure class="shot"><img src="images/tableau-de-bord.png" alt="Today's bookings"></figure>
+  <figure class="shot"><img src="images/tableau-de-bord-2.png" alt="Upcoming bookings"></figure>
+</section>
+<section id="recherche">
+  <h2>7. Searching for a person or a team</h2>
+  <p>Use the search to locate a desk holder or a team. A team is defined by a name and an AD group. The results let you jump to the matching floor or sector.</p>
+  <figure class="shot"><img src="images/recherche.png" alt="Team search screen"></figure>
+</section>
+</main>
+</div>
+<footer>Flex Office — User guide.</footer>
+</body>
+</html>

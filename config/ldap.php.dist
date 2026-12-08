@@ -1,0 +1,29 @@
+<?php 
+// config/ldap.php
+
+// Configuration de la connexion Active Directory
+return [
+    'host'          => 'ldaps://adcommun.sncf.fr',	// Serveur LDAP (ldap:// ou ldaps://)
+    'port'          => 636,				// 389 standard, 636 pour LDAPS
+    'base_dn'       => 'OU=Ressources_Locales,DC=COMMUN,DC=AD,DC=SNCF,DC=FR',	// Base de recherche DN
+
+    // Compte de service (obligatoire)
+    // Il est utilisé pour le premier bind + recherche de l'utilisateur.
+    'bind_dn'       => '',                               // Ex: 'CN=svc-flexoffice,OU=Services,DC=mondomaine,DC=local'
+    'bind_password' => '',                               // Mot de passe du compte de service
+
+    // Format du bind utilisateur (utilisé en rebind au login, après le premier bind sur le compte de service)
+    // Placeholders disponibles : {username}, {base_dn}
+    // Exemples :
+    //   Active Directory NetBIOS : 'MONDOMAINE\\{username}'
+    //   Active Directory UPN     : '{username}@mondomaine.local'
+    //   LDAP classique DN        : 'uid={username},ou=People,{base_dn}'
+    'user_bind_format' => '{username}@commun.ad.sncf.fr',
+
+    // Groupe AD requis pour accéder à l'application (DN complet)
+    // Seuls les membres (directs ou imbriqués) de ce groupe pourront se connecter.
+    // Si vide, pas de restriction d'accès par groupe LDAP à cet endroit (la table app_access_rules prend le relais).
+    'required_group' => '',
+];
+
+?>

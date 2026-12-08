@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flex Office — Guide d'administration</title>
+  <style>
+    :root{--ink:#252535;--muted:#626273;--bg:#f4f5f7;--card:#fff;--accent:#6b1f7b;--accent2:#d7195b;--line:#dddde5;--ok:#16835b;--warn:#a45d00}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+    header{padding:44px max(6vw,24px);color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent2))}header h1{margin:0 0 8px;font-size:2.4rem}header p{max-width:780px;margin:0;opacity:.92}
+    .layout{display:grid;grid-template-columns:260px minmax(0,900px);gap:32px;max-width:1240px;margin:0 auto;padding:32px 24px}
+    nav{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}nav strong{display:block;margin-bottom:8px}nav a{display:block;padding:5px 0;color:var(--accent);text-decoration:none}nav a:hover{text-decoration:underline}
+    main{min-width:0}section{margin:0 0 28px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:12px}h2{margin-top:0;border-bottom:1px solid var(--line);padding-bottom:10px}h3{margin-top:28px;color:var(--accent)}code{background:#f0edf2;padding:2px 5px;border-radius:4px}.note,.warning{padding:12px 14px;border-left:4px solid var(--ok);background:#edf8f3}.warning{border-color:var(--warn);background:#fff7e8}
+    .shot{margin:18px 0;padding:32px 16px;border:2px dashed #aaaabd;border-radius:10px;text-align:center;color:var(--muted);background:#fafafa}.shot code{display:block;margin-top:7px}.steps li{margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{padding:9px;border:1px solid var(--line);text-align:left}th{background:#f1eef3}
+    footer{padding:24px;text-align:center;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static}header h1{font-size:2rem}}
+    @media print{nav{display:none}.layout{display:block;padding:0}section{break-inside:avoid;border:0}.shot{min-height:150px}header{background:none;color:#000;padding:20px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Flex Office</h1>
+  <p>Guide administrateur pour configurer votre instance de Flex Office.</p>
+</header>
+<div class="layout">
+<nav aria-label="Sommaire">
+  <strong>Sommaire</strong>
+  <a href="#acces">Accès</a>
+  <a href="#admin-ordre">Ordre conseillé</a>
+  <a href="#admin">Administration</a>
+  <a href="#depannage">Dépannage</a>
+</nav>
+<main>
+<section id="acces">
+  <h2>1. Accès</h2>
+  <p>Les droits d'administration dépendent, soit, de votre appartenance à un groupe déclaré, ou de votre CP, dans la table « app_access_rules » avec le rôle « admin ».</p>
+</section>
+<section id="admin-ordre">
+  <h2>2. Ordre de configuration conseillé</h2>
+  <ol class="steps">
+    <li>Configurer les groupes d'accès.</li>
+    <li>Créer les étages.</li>
+    <li>Créer les secteurs de chaque étage.</li>
+    <li>Créer les équipes AD.</li>
+    <li>Créer les bureaux (optionnel, ils peuvent être synchronisés en BDD à partir des plans) et salles.</li>
+    <li>Construire les plans de secteurs.</li>
+    <li>Configurer les assignations, restrictions et créneaux flex partiels.</li>
+    <li>Effectuer des réservations de test avec plusieurs profils.</li>
+  </ol>
+</section>
+<section id="admin">
+  <h2>3. Administration</h2>
+  <p>L'espace <code>/admin</code> est réservé aux comptes disposant du rôle administrateur.</p>
+  <h3>Groupes d'accès</h3>
+  <p>Ajoutez les groupes AD autorisés à utiliser l'application et attribuez le rôle utilisateur ou administrateur. La valeur attendue est le CN du groupe.</p>
+  <figure class="shot"><img src="images/admin-acces.png" alt="Ajout d'un accès"></figure>
+  <h3>Étages</h3>
+  <p>Créez chaque étage avec son nom technique, son libellé, sa description et son ordre. Un étage contient ensuite un ou plusieurs secteurs.</p>
+  <figure class="shot"><img src="images/admin-etages.png" alt="Ajout d'un étage"></figure>
+  <h3>Secteurs</h3>
+  <p>Créez les subdivisions de chaque étage. Renseignez leur nom, libellé, orientation, description et ordre. Vous pourrez ensuite créer son plan.</p>
+  <figure class="shot"><img src="images/admin-secteurs.png" alt="Ajout d'un secteur"></figure>
+  <h3>Plans</h3>
+  <ol class="steps">
+    <li>Ouvrez l'éditeur depuis le secteur.</li>
+    <li>Définissez les dimensions de la grille.</li>
+    <li>Placez les bureaux horizontaux ou verticaux et les salles de réunion (elles doivent préalablement avoir été déclarées).</li>
+    <li>Renseignez les numéros et libellés.</li>
+    <li>Enregistrez, puis synchronisez les bureaux si vous ne les avez pas déjà préalablement créés en base.</li>
+    <li>Contrôlez le résultat via le site.</li>
+  </ol>
+  <figure class="shot"><img src="images/admin-editeur-plan.png" alt="Editeur de plan"></figure>
+  <h3>Bureaux</h3>
+  <p>Renseignez le numéro, l'étage, le secteur, la capacité (1 par défaut) et le statut. Le secteur reste vide tant qu'aucun étage n'est sélectionné. En édition, seuls les secteurs de l'étage courant sont affichés.</p>
+  <p>Pour un bureau en flex partiel, configurez les jours et périodes ouverts au flex. Une journée complète et ses deux demi-journées sont mutuellement exclusives.</p>
+  <p>Déclarer des équipes autorisées limite la réservation à celles-ci. Une liste vide signifie que le bureau est accessible à tous. Le passage en flex complet supprime les assignations fixes existantes.</p>
+  <figure class="shot"><img src="images/admin-bureaux.png" alt="Ajout de bureau"></figure>
+  <h3>Assignations fixes</h3>
+  <p>Sélectionnez successivement l'étage, le secteur, puis le bureau. Renseignez le CP/identifiant AD et éventuellement le nom affiché. Les assignations alimentent l'occupant affiché pour les bureaux fixes ou les périodes non flexibles. Un même bureau peut -être avoir plusieurs assignations, si utilisé par plusieurs personnes.</p>
+  <figure class="shot"><img src="images/admin-assignations.png" alt="Assignation de bureau"></figure>
+  <h3>Équipes</h3>
+  <p>Une équipe associe un nom fonctionnel à un groupe AD. Elle sert à la recherche, au repérage sur les plans et aux restrictions de réservation.</p>
+  <figure class="shot"><img src="images/admin-equipes.png" alt="Ajout d'équipe"></figure>
+  <h3>Salles de réunion</h3>
+  <p>Renseignez le nom technique, le libellé, l'étage, le secteur, la capacité et le statut. Le secteur n'est proposé qu'après sélection de l'étage.</p>
+  <figure class="shot"><img src="images/admin-salles.png" alt="Ajout d'une salle de réunion"></figure>
+  <h3>Réservations</h3>
+  <p>Consultez les réservations enregistrées, utilisez les filtres disponibles et annulez une réservation lorsque cela est justifié. L'annulation conserve l'historique grâce à la date d'annulation.</p>
+  <figure class="shot"><img src="images/admin-reservations.png" alt="Gestion des réservations"></figure>
+</section>
+<section id="depannage">
+  <h2>4. Dépannage</h2>
+  <h3>Connexion refusée</h3><p>Vérifiez l'identifiant, l'appartenance aux groupes autorisés, la connectivité LDAP et les paramètres de bind.</p>
+  <h3>Aucun secteur proposé</h3><p>Sélectionnez d'abord un étage et vérifiez qu'au moins un secteur lui est rattaché.</p>
+  <h3>Bureau non réservable</h3><p>Contrôlez son statut, le créneau flex partiel, les réservations existantes et les restrictions d'équipes.</p>
+  <h3>Plan vide ou incomplet</h3><p>Vérifiez que le plan du secteur est enregistré, que les numéros correspondent aux bureaux et que la synchronisation a été effectuée. Attention à ce que sa taille (colonnes x lignes) puisse accueillir tous les éléments placés.</p>
+  <h3>E-mail absent</h3><p>Vérifiez l'adresse issue de l'AD, la configuration de l'envoi PHP, l'URL de l'application et les journaux du serveur.</p>
+</section>
+</main>
+</div>
+<footer>Flex Office — Guide d'administration.</footer>
+</body>
+</html>

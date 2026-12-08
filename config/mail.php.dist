@@ -1,0 +1,10 @@
+<?php
+// config/mail.php
+
+return [ 
+	'from_email' => 'flexoffice@sncf.fr', // Email d'expédition
+	'from_name' => 'Flex Office', // Nom d'expédition
+	'app_url' => 'https://flexoffice.example.com', // Url publique du site, en https, sans slash final
+];
+
+?>

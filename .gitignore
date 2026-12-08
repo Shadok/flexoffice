@@ -1,0 +1,4 @@
+composer.lock
+config/*.php
+public/assets/img/favicon.ico
+public/assets/img/favicon.svg

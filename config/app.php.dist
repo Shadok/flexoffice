@@ -1,0 +1,18 @@
+<?php
+// config/app.php
+
+return [
+    'booking_morning_start'     => '08:00', // Heure de début du matin
+    'booking_afternoon_start'   => '13:00', // Heure de début de l'après-midi
+    'index_message'             => "", // Message affiché sur la page d'accueil (HTML autorisé, vide = pas affiché)
+    'locales'                   => ['fr', 'en'], // Langues proposées, dans l'ordre d'affichage (un fichier lang/<code>.php doit exister)
+    'max_guest_bookings'        => 2, // Nombre max de réservations pour tiers par jour (0 = désactivé, admins exemptés)
+    'max_logs_days'             => 60, // Durée, en jours, de conservation des logs
+    'name'                      => 'Flex Office', // Nom du produit
+    'room_display_api_key'      => '', // Clé d'accès à l'API /api/room-display des écrans de salles (vide = API désactivée)
+    'site_name'                 => '', // Nom de votre bâtiment / site
+    'timezone'                  => 'Europe/Paris',
+    'trusted_proxies'           => [], // IP ou réseaux CIDR des reverse proxies de confiance, ex. ['10.0.0.5', '192.168.1.0/24'] (vide = pas de proxy)
+];
+
+?>

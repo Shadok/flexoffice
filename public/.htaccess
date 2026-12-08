@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Ne pas réécrire les fichiers et dossiers existants (assets, uploads…)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tout envoyer vers index.php
+RewriteRule ^ index.php [L,QSA]

@@ -1,0 +1,10 @@
+<?php
+// config/database.php
+
+return [ 
+	'dsn' => 'mysql:host=localhost;dbname=<NOM BDD>;charset=utf8mb4', 
+	'username' => '', 
+	'password' => '', 
+];
+
+?>

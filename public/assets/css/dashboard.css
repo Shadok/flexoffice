@@ -1,0 +1,119 @@
+/* ==========================================================
+   dashboard.css - Page d'accueil / Dashboard utilisateur
+   ========================================================== */
+
+.dashboard-title { font-size: 22px; font-weight: 700; color: #222; margin-bottom: 24px; }
+.dashboard-subtitle { font-size: 13px; color: #888; font-weight: 400; margin-left: 8px; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.stat-card { background: #fff; border-radius: 10px; border: 1px solid #ddd; padding: 18px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); font-size: 14px; color: #555; }
+.stat-value { font-size: 20px; font-weight: 800; color: #1976d2; }
+.stat-label { color: #666; }
+
+/* Grid */
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dashboard-grid .card-full { grid-column: 1 / -1; }
+
+/* Today Card */
+.today-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    background: #fff;
+}
+.today-card .today-icon { font-size: 18px; flex-shrink: 0; }
+.today-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.today-info strong { font-size: 15px; color: #0d47a1; }
+.today-info span { font-size: 13px; color: #1976d2; }
+
+.today-card-empty {
+    background: linear-gradient(135deg, #f5f5f5 0%, #eee 100%); border-color: #e0e0e0;
+}
+.today-card-empty .today-info strong { color: #757575; }
+.today-card-empty .today-info span { color: #9e9e9e; }
+
+.today-card-fixed {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-color: #ffcc80;
+}
+.today-card-fixed .today-info strong { color: #bf360c; }
+.today-card-fixed .today-info span { color: #e65100; }
+
+.today-card-booked {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-color: #a5d6a7;
+}
+/*
+.today-card-booked { border-color: #bbdefb; background: #e3f2fd; }
+*/
+.today-card-booked .today-info strong { color: #2e7d32; }
+.today-card-booked .today-info span { color: #388e3c; }
+.today-card .btn { margin-left: auto; flex-shrink: 0; }
+
+/* Bookings List */
+.bookings-list { list-style: none; }
+.bookings-list li { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.bookings-list li:last-child { border-bottom: none; }
+.booking-info { display: flex; flex-direction: column; gap: 2px; }
+.booking-actions { display: flex; align-items: center; gap: 8px; }
+.no-bookings { text-align: center; padding: 30px 20px; color: #bbb; font-size: 13px; }
+.booking-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.booking-item:last-child { border-bottom: none; }
+.booking-date { font-weight: 600; font-size: 13px; white-space: nowrap; }
+.booking-location { flex: 1; font-size: 13px; color: #555; }
+.booking-period { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #f5f5f5; color: #757575; font-weight: 600; white-space: nowrap; }
+.period-full { background: #e3f2fd; color: #f44336; }
+.period-morning { background: #fff8e1; color: #1565c0; }
+.period-afternoon { background: #fce4ec; color: #a10cbf; }
+.period-fixed { background: #dcf8db; color: #ff9800; }
+.btn-cancel-booking { background: none; border: none; color: #c62828; font-size: 14px; cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+.btn-cancel-booking:hover { background: #ffebee; }
+.btn-cancel-room-booking { background: none; border: none; color: #c62828; font-size: 14px; cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+.btn-cancel-room-booking:hover { background: #ffebee; }
+
+/* Floors Grid */
+.floors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.floor-card { display: block; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; text-align: center; text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.floor-card:hover { border-color: #1976d2; box-shadow: 0 2px 8px rgba(25,118,210,0.12); text-decoration: none; }
+.floor-card .floor-name { font-size: 15px; font-weight: 700; color: #333; }
+.floor-card .floor-availability { font-size: 12px; color: #888; margin-top: 4px; }
+
+/* Search Section */
+.search-container { position: relative; }
+.search-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+.search-tab { padding: 6px 14px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; font-size: 13px; font-weight: 500; color: #555; cursor: pointer; transition: all 0.15s; }
+.search-tab:hover { border-color: #1976d2; color: #1976d2; background: #e3f2fd; }
+.search-tab.active { background: #1976d2; color: #fff; border-color: #1976d2; }
+
+.search-input-wrapper { position: relative; }
+.search-input { width: 100%; padding: 10px 14px 10px 36px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; background: #fff; transition: border-color 0.15s, box-shadow 0.15s; }
+.search-input:focus { outline: none; border-color: #1976d2; box-shadow: 0 0 0 3px rgba(25,118,210,0.1); }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+
+.search-results { display: none; margin-top: 8px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); max-height: 360px; overflow-y: auto; }
+.search-results.open { display: block; }
+
+.search-result-item { display: block; padding: 12px 16px; border-bottom: 1px solid #f5f5f5; text-decoration: none; color: #333; transition: background 0.1s; }
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: #f8fbff; text-decoration: none; }
+
+.search-result-main { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.search-result-name { font-weight: 600; font-size: 14px; color: #333; }
+.search-result-detail { font-size: 12px; color: #999; }
+.search-result-location { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.search-result-offices { font-size: 12px; color: #666; margin-top: 4px; }
+
+.search-no-results { padding: 16px; text-align: center; color: #999; font-size: 13px; }
+
+@media (max-width: 768px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .today-card { flex-direction: column; align-items: flex-start; }
+}
